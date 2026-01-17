@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Support Ticket Analyzer - Login</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+```
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 20px;
+    }
+    
+    .container {
+        max-width: 500px;
+        margin: 50px auto;
+        background: white;
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+    
+    h1 {
+        color: #333;
+        margin-bottom: 10px;
+        font-size: 28px;
+        text-align: center;
+    }
+    
+    .subtitle {
+        color: #666;
+        margin-bottom: 30px;
+        text-align: center;
+    }
+    
+    .form-group {
+        margin-bottom: 20px;
+    }
+    
+    label {
+        display: block;
+        margin-bottom: 8px;
+        color: #333;
+        font-weight: 600;
+    }
+    
+    input {
+        width: 100%;
+        padding: 15px;
+        border: 2px solid #e0e0e0;
+        border-radius: 10px;
+        font-size: 16px;
+    }
+    
+    input:focus {
+        outline: none;
+        border-color: #667eea;
+    }
+    
+    textarea {
+        width: 100%;
+        min-height: 150px;
+        padding: 15px;
+        border: 2px solid #e0e0e0;
+        border-radius: 10px;
+        font-size: 16px;
+        font-family: inherit;
+        resize: vertical;
+    }
+    
+    .btn {
+        width: 100%;
+        padding: 15px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 18px;
+        font-weight: 600;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+    
+    .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+    
+    .btn-secondary {
+        background: white;
+        color: #667eea;
+        border: 2px solid #667eea;
+    }
+    
+    .switch-mode {
+        text-align: center;
+        margin-top: 20px;
+        color: #666;
+    }
+    
+    .switch-mode a {
+        color: #667eea;
+        text-decoration: none;
+        font-weight: 600;
+    }
+    
+    .hidden {
+        display: none;
+    }
+    
+    .message {
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+    
+    .success {
+        background: #d4edda;
+        color: #155724;
+    }
+    
+    .error {
+        background: #f8d7da;
+        color: #721c24;
+    }
+    
+    .info {
+        background: #d1ecf1;
+        color: #0c5460;
+    }
+    
+    .usage-info {
+        background: #f8f9fa;
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+    
+    .usage-count {
+        font-size: 24px;
+        font-weight: bold;
+        color: #667eea;
+    }
+    
+    .results {
+        margin-top: 30px;
+        display: none;
+    }
+    
+    .result-item {
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 15px;
+    }
+    
+    .result-item h3 {
+        color: #667eea;
+        margin-bottom: 10px;
+    }
+    
+    .badge {
+        display: inline-block;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: 14px;
+    }
+    
+    .badge.urgent { background: #fee; color: #c33; }
+    .badge.high { background: #fef3cd; color: #856404; }
+    .badge.medium { background: #d1ecf1; color: #0c5460; }
+    .badge.low { background: #d4edda; color: #155724; }
+    
+    .user-info {
+        background: #f8f9fa;
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+    }
+    
+    .upgrade-box {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 30px;
+        border-radius: 15px;
+        text-align: center;
+        margin-top: 20px;
+    }
+    
+    .upgrade-box h2 {
+        margin-bottom: 15px;
+    }
+    
+    .upgrade-box p {
+        margin-bottom: 20px;
+        font-size: 18px;
+    }
+</style>
+```
+
+</head>
+<body>
+    <!-- LOGIN/SIGNUP SCREEN -->
+    <div id="authScreen" class="container">
+        <h1>🎯 AI Ticket Analyzer</h1>
+        <p class="subtitle">Sign in to analyze support tickets with AI</p>
+
+```
+    <div id="authMessage"></div>
+    
+    <!-- Login Form -->
+    <div id="loginForm">
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="loginEmail" placeholder="[email protected]">
+        </div>
+        
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="loginPassword" placeholder="Enter your password">
+        </div>
+        
+        <button class="btn" onclick="login()">Sign In</button>
+        
+        <div class="switch-mode">
+            Don't have an account? <a href="#" onclick="showSignup(); return false;">Sign Up</a>
+        </div>
+    </div>
+    
+    <!-- Signup Form -->
+    <div id="signupForm" class="hidden">
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="signupEmail" placeholder="[email protected]">
+        </div>
+        
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="signupPassword" placeholder="Choose a strong password">
+        </div>
+        
+        <div class="form-group">
+            <label>Confirm Password</label>
+            <input type="password" id="signupPasswordConfirm" placeholder="Confirm your password">
+        </div>
+        
+        <button class="btn" onclick="signup()">Create Account</button>
+        
+        <div class="switch-mode">
+            Already have an account? <a href="#" onclick="showLogin(); return false;">Sign In</a>
+        </div>
+    </div>
+</div>
+
+<!-- MAIN APP SCREEN (Hidden until logged in) -->
+<div id="appScreen" class="container hidden" style="max-width: 900px;">
+    <div class="user-info">
+        <span id="userEmail"></span> | 
+        <a href="#" onclick="logout(); return false;" style="color: #667eea;">Logout</a>
+    </div>
+    
+    <h1>🎯 AI Support Ticket Analyzer</h1>
+    <p class="subtitle">Analyze customer support tickets instantly</p>
+    
+    <div class="usage-info">
+        <div>Free Tier Usage</div>
+        <div class="usage-count"><span id="usageCount">0</span> / 5</div>
+        <div style="font-size: 14px; color: #666; margin-top: 5px;">tickets analyzed today</div>
+    </div>
+    
+    <div id="appMessage"></div>
+    
+    <div class="form-group">
+        <label>Paste Support Ticket:</label>
+        <textarea id="ticketText" placeholder="Example: I've been trying to log into my account for 3 hours. I've reset my password twice but still can't access it. This is urgent as I need my files for a client presentation tomorrow!"></textarea>
+    </div>
+    
+    <button class="btn" onclick="analyzeTicket()" id="analyzeBtn">Analyze with AI</button>
+    
+    <div id="loading" class="message info hidden">⏳ Analyzing ticket with AI...</div>
+    
+    <div id="results" class="results">
+        <div class="result-item">
+            <h3>Priority & Category</h3>
+            <p id="priority"></p>
+        </div>
+        
+        <div class="result-item">
+            <h3>Customer Sentiment</h3>
+            <p id="sentiment"></p>
+        </div>
+        
+        <div class="result-item">
+            <h3>Summary</h3>
+            <p id="summary"></p>
+        </div>
+        
+        <div class="result-item">
+            <h3>Suggested Response</h3>
+            <p id="response"></p>
+        </div>
+    </div>
+    
+    <!-- Upgrade Box (shown when limit reached) -->
+    <div id="upgradeBox" class="upgrade-box hidden">
+        <h2>🚀 Upgrade to Pro</h2>
+        <p>You've used all 5 free analyses!</p>
+        <p style="font-size: 32px; font-weight: bold;">₦20,000/month</p>
+        <p>Get unlimited AI ticket analysis</p>
+        <div style="background: white; color: #333; padding: 15px; border-radius: 10px; margin-top: 15px;">
+            <strong>Contact to Upgrade:</strong><br>
+            WhatsApp: +234-XXX-XXX-XXXX<br>
+            Email: [email protected]
+        </div>
+    </div>
+</div>
+
+<script>
+    // ==========================================
+    // 🔑 REPLACE THESE WITH YOUR ACTUAL KEYS!
+    // ==========================================
+    
+    // 1. PASTE YOUR SUPABASE URL HERE (from Notes app)
+    const SUPABASE_URL = 'https://yyaggyoggnhlvqrwwoqs.supabase.co';
+    
+    // 2. PASTE YOUR SUPABASE KEY HERE (from Notes app)
+    const SUPABASE_KEY = 'sb_publishable_f1braPeJwio3PyqTEwRlRw_In3m3CHN';
+    
+    // 3. PASTE YOUR CLAUDE API KEY HERE (from Notes app)
+    const CLAUDE_API_KEY = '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';
+    
+    // ==========================================
+    // Initialize Supabase
+    const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    
+    // Check if user is logged in on page load
+    checkAuth();
+    
+    async function checkAuth() {
+        const { data: { session } } = await supabase.auth.getSession();
+        
+        if (session) {
+            // User is logged in
+            showApp(session.user);
+        } else {
+            // User is not logged in
+            document.getElementById('authScreen').classList.remove('hidden');
+            document.getElementById('appScreen').classList.add('hidden');
+        }
+    }
+    
+    function showSignup() {
+        document.getElementById('loginForm').classList.add('hidden');
+        document.getElementById('signupForm').classList.remove('hidden');
+        document.getElementById('authMessage').innerHTML = '';
+    }
+    
+    function showLogin() {
+        document.getElementById('signupForm').classList.add('hidden');
+        document.getElementById('loginForm').classList.remove('hidden');
+        document.getElementById('authMessage').innerHTML = '';
+    }
+    
+    async function signup() {
+        const email = document.getElementById('signupEmail').value;
+        const password = document.getElementById('signupPassword').value;
+        const confirmPassword = document.getElementById('signupPasswordConfirm').value;
+        
+        if (!email || !password) {
+            showAuthMessage('Please fill in all fields', 'error');
+            return;
+        }
+        
+        if (password !== confirmPassword) {
+            showAuthMessage('Passwords do not match', 'error');
+            return;
+        }
+        
+        if (password.length < 6) {
+            showAuthMessage('Password must be at least 6 characters', 'error');
+            return;
+        }
+        
+        const { data, error } = await supabase.auth.signUp({
+            email: email,
+            password: password,
+        });
+        
+        if (error) {
+            showAuthMessage('Error: ' + error.message, 'error');
+        } else {
+            showAuthMessage('Account created! Please check your email to verify.', 'success');
+            setTimeout(() => showLogin(), 3000);
+        }
+    }
+    
+    async function login() {
+        const email = document.getElementById('loginEmail').value;
+        const password = document.getElementById('loginPassword').value;
+        
+        if (!email || !password) {
+            showAuthMessage('Please enter email and password', 'error');
+            return;
+        }
+        
+        const { data, error } = await supabase.auth.signInWithPassword({
+            email: email,
+            password: password,
+        });
+        
+        if (error) {
+            showAuthMessage('Error: ' + error.message, 'error');
+        } else {
+            showApp(data.user);
+        }
+    }
+    
+    async function logout() {
+        await supabase.auth.signOut();
+        document.getElementById('authScreen').classList.remove('hidden');
+        document.getElementById('appScreen').classList.add('hidden');
+        showAuthMessage('Logged out successfully', 'success');
+    }
+    
+    function showApp(user) {
+        document.getElementById('authScreen').classList.add('hidden');
+        document.getElementById('appScreen').classList.remove('hidden');
+        document.getElementById('userEmail').textContent = user.email;
+        updateUsageCount();
+    }
+    
+    function showAuthMessage(msg, type) {
+        const messageDiv = document.getElementById('authMessage');
+        messageDiv.className = 'message ' + type;
+        messageDiv.textContent = msg;
+    }
+    
+    function showAppMessage(msg, type) {
+        const messageDiv = document.getElementById('appMessage');
+        messageDiv.className = 'message ' + type;
+        messageDiv.textContent = msg;
+        setTimeout(() => messageDiv.className = 'message hidden', 5000);
+    }
+    
+    function updateUsageCount() {
+        const count = parseInt(localStorage.getItem('ticketCount') || '0');
+        document.getElementById('usageCount').textContent = count;
+        
+        if (count >= 5) {
+            document.getElementById('upgradeBox').classList.remove('hidden');
+            document.getElementById('analyzeBtn').disabled = true;
+        }
+    }
+    
+    async function analyzeTicket() {
+        const ticketText = document.getElementById('ticketText').value.trim();
+        
+        if (!ticketText) {
+            showAppMessage('Please paste a support ticket first!', 'error');
+            return;
+        }
+        
+        // Check usage limit
+        const count = parseInt(localStorage.getItem('ticketCount') || '0');
+        if (count >= 5) {
+            showAppMessage('Free limit reached! Contact us to upgrade to Pro.', 'error');
+            document.getElementById('upgradeBox').classList.remove('hidden');
+            return;
+        }
+        
+        // Show loading
+        document.getElementById('loading').classList.remove('hidden');
+        document.getElementById('analyzeBtn').disabled = true;
+        document.getElementById('results').style.display = 'none';
+        
+        try {
+            const response = await fetch('https://api.anthropic.com/v1/messages', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'x-api-key': CLAUDE_API_KEY,
+                    'anthropic-version': '2023-06-01'
+                },
+                body: JSON.stringify({
+                    model: 'claude-haiku-4-20250514',
+                    max_tokens: 1000,
+                    messages: [{
+                        role: 'user',
+                        content: `Analyze this support ticket and return ONLY valid JSON with these exact keys: priority (Urgent/High/Medium/Low), sentiment (Happy/Neutral/Frustrated/Angry), summary (one sentence), response (professional reply).
+```
+
+Ticket: ${ticketText}`
+}]
+})
+});
+
+```
+            if (!response.ok) {
+                throw new Error('API request failed');
+            }
+            
+            const data = await response.json();
+            let aiResponse = data.content[0].text.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
+            const analysis = JSON.parse(aiResponse);
+            
+            // Display results
+            const priorityClass = analysis.priority.toLowerCase();
+            document.getElementById('priority').innerHTML = `<span class="badge ${priorityClass}">${analysis.priority}</span>`;
+            document.getElementById('sentiment').textContent = analysis.sentiment;
+            document.getElementById('summary').textContent = analysis.summary;
+            document.getElementById('response').textContent = analysis.response;
+            
+            document.getElementById('results').style.display = 'block';
+            
+            // Increment usage
+            localStorage.setItem('ticketCount', count + 1);
+            updateUsageCount();
+            
+            showAppMessage('Analysis complete!', 'success');
+            
+        } catch (error) {
+            console.error('Error:', error);
+            showAppMessage('Error analyzing ticket. Please try again.', 'error');
+        } finally {
+            document.getElementById('loading').classList.add('hidden');
+            document.getElementById('analyzeBtn').disabled = false;
+        }
+    }
+</script>
+```
+
+</body>
+</html>
